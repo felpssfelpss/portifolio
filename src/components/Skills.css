@@ -1,0 +1,121 @@
+.skills-header {
+  margin-bottom: 56px;
+}
+
+.skills-marquee {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  padding: 32px 0;
+  margin-bottom: 56px;
+  border-top: 1px solid rgba(59, 130, 246, 0.15);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.15);
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.skills-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-slide 30s linear infinite;
+  will-change: transform;
+}
+
+.skills-marquee-group {
+  display: flex;
+  gap: 48px;
+  padding-right: 48px;
+}
+
+.skills-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 500;
+  color: #b8b3c9;
+  letter-spacing: .5px;
+}
+
+.skills-marquee-item svg {
+  color: var(--color-accent-light);
+}
+
+.skills-marquee-item::after {
+  content: "\25c6";
+  color: var(--color-accent);
+  margin-left: 18px;
+  font-size: 8px;
+  opacity: .4;
+}
+
+@keyframes marquee-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.skill-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 14px;
+  min-width: 110px;
+  background: #14101f;
+  border: 1px solid #1e1a2a;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform .3s, border-color .3s;
+}
+
+.skill-card.is-spotlight-active {
+  border-color: rgba(59, 130, 246, 0.4);
+  transform: translateY(-2px);
+}
+
+.skill-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  position: relative;
+  z-index: 1;
+}
+
+.skill-card-icon svg {
+  color: var(--color-accent-light);
+}
+
+.skill-card-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #b8b3c9;
+  text-align: center;
+  letter-spacing: .3px;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 660px) {
+  .skills-header { margin-bottom: 36px; }
+  .skills-marquee { padding: 24px 0; margin-bottom: 36px; }
+  .skills-marquee-group { gap: 32px; padding-right: 32px; }
+  .skills-marquee-item { font-size: 15px; }
+  .skills-marquee-item::after { display: none; }
+  .skills-grid { gap: 10px; }
+  .skill-card { padding: 18px 12px; }
+  .skill-card-icon { width: 44px; height: 44px; }
+  .skill-card-name { font-size: 11px; }
+}
