@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Download } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import './Hero.css';
 
@@ -50,15 +50,23 @@ const Hero = () => {
           </div>
           
           <div className="actions">
-            <a href="https://www.linkedin.com/in/felipe-soares-623abb262/" target="_blank" rel="noreferrer" id="linkedin">
+            <a href="https://www.linkedin.com/in/felipe-soares-623abb262/" target="_blank" rel="noopener noreferrer" id="linkedin">
               <FaLinkedin size={20} />
               LinkedIn
               <ChevronRight className="action-arrow" size={16} />
             </a>
-            <a href="https://github.com/felpssfelpss" target="_blank" rel="noreferrer" id="github">
+            <a href="https://github.com/felpssfelpss" target="_blank" rel="noopener noreferrer" id="github">
               <FaGithub size={20} />
               GitHub
               <ChevronRight className="action-arrow" size={16} />
+            </a>
+            <a
+              href="/curriculo-felipe-soares-pereira.pdf"
+              download="Currículo - Felipe Soares Pereira.pdf"
+              id="curriculo"
+            >
+              <Download className="action-download" size={18} />
+              Currículo
             </a>
           </div>
         </div>

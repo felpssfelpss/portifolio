@@ -156,10 +156,11 @@
 
 .actions {
   margin: 12px 0 0;
-  display: inline-grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   align-self: flex-start;
-  gap: 16px;
+  gap: 14px;
 }
 
 .actions a {
@@ -167,11 +168,12 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 13px 28px;
+  padding: 13px 24px;
   border-radius: 6px;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: .3px;
+  white-space: nowrap;
   transition: .3s cubic-bezier(.2,.8,.2,1);
   cursor: pointer;
   position: relative;
@@ -185,6 +187,14 @@
 
 .actions a:hover .action-arrow {
   transform: translate(4px);
+}
+
+.actions a .action-download {
+  transition: transform .3s ease;
+}
+
+.actions a:hover .action-download {
+  transform: translateY(2px);
 }
 
 .actions a#linkedin {
@@ -209,6 +219,19 @@
   background: rgba(255, 255, 255, .08);
   border-color: var(--color-accent-light);
   box-shadow: 0 4px 14px rgba(59, 130, 246, .2);
+}
+
+.actions a#curriculo {
+  background: rgba(59, 130, 246, .1);
+  color: #fff;
+  border: 1px solid rgba(59, 130, 246, .45);
+  backdrop-filter: blur(8px);
+}
+
+.actions a#curriculo:hover {
+  background: rgba(59, 130, 246, .22);
+  border-color: var(--color-pink);
+  box-shadow: 0 4px 16px rgba(59, 130, 246, .3);
 }
 
 .hero-avatar-wrap {
@@ -369,6 +392,6 @@
   .intro { align-items: center; }
   .welcome { align-items: center; }
   .hero-name { flex-direction: row; gap: 10px; align-items: center; }
-  .actions { align-self: center; gap: 12px; }
+  .actions { align-self: center; justify-content: center; gap: 12px; }
   .hero-scroll-hint { display: none; }
 }
